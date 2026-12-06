@@ -17,7 +17,8 @@ namespace Lumera.ZRay.Samples.OrbitSalvage.Tests
         private const double WAIT_SECONDS = 20.0;
         private static readonly string[] PREF_KEYS =
         {
-            "Lumera.ZRay.MenuCategory.v1", "Lumera.ZRay.CollapsedGroups.v1", "Lumera.ZRay.CollapsedCategories.v1"
+            "Lumera.ZRay.MenuCategory.v1", "Lumera.ZRay.CollapsedGroups.v1", "Lumera.ZRay.CollapsedCategories.v1",
+            "Lumera.ZRay.History.v1", "Lumera.ZRay.RecentCheats.v1"
         };
         private static readonly string[] BUILT_IN_TITLES = { "전체", "즐겨찾기", "최근 사용", "프로퍼티" };
 
@@ -114,6 +115,39 @@ namespace Lumera.ZRay.Samples.OrbitSalvage.Tests
             Click(FindRowOrNull(root, PAGE_TITLE));
             Assert.IsTrue(HasText(root, OrbitSalvageEditorPage.EDIT_MODE_TEXT), "편집 모드용 안내가 보인다.");
             Assert.IsFalse(HasText(root, OrbitSalvageEditorPage.RESTART_BUTTON_TEXT), "플레이 중 조작은 보이지 않는다.");
+        }
+
+        [UnityTest]
+        public IEnumerator ConsoleSubmitsEnterWithCarriageReturn()
+        {
+            EditorSettings.enterPlayModeOptionsEnabled = true;
+            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            EditorSceneManager.OpenScene(OrbitSalvageEditorPage.SCENE_PATH);
+            ZRayWindow window = OpenWindow();
+            EditorApplication.EnterPlaymode();
+            yield return WaitUntil(() => ZRayHost.CurrentOrNull?.Registry.FindOrNull("salvage.freeze") != null, "샘플 치트가 등록된다.");
+
+            VisualElement root = window.rootVisualElement;
+            Button tab = root.Query<Button>(className: "tab").Where(button => button.text == "콘솔").First();
+            using (NavigationSubmitEvent submit = NavigationSubmitEvent.GetPooled())
+            {
+                submit.target = tab;
+                tab.SendEvent(submit);
+            }
+
+            TextField input = root.Q<TextField>(className: "input");
+            yield return WaitUntil(() => IsDisplayed(input), "콘솔 입력칸이 열린다.");
+            input.value = "salvage.freeze true";
+            using (KeyDownEvent enter = KeyDownEvent.GetPooled('\r', KeyCode.Return, EventModifiers.None))
+            {
+                enter.target = input;
+                input.SendEvent(enter);
+            }
+
+            Assert.That(ZRayHost.CurrentOrNull.Registry.FindOrNull("salvage.freeze").ReadValue(), Is.True);
+            Assert.That(input.value, Is.Empty);
+            EditorApplication.ExitPlaymode();
+            yield return WaitUntil(() => !EditorApplication.isPlaying, "플레이를 나온다.");
         }
 
         [UnityTest]

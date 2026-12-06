@@ -108,11 +108,6 @@ namespace Lumera.ZRay
         private bool OnKey(Event keyEvent)
         {
             char character = keyEvent.character;
-            if (character == '`' || character == '~' || character == '₩' || character == '\t' || character == '\n' || character == '\r')
-            {
-                return true;
-            }
-
             if (character == ' ' && _session.HandleKey(EConsoleKey.AcceptSelected))
             {
                 Render();
@@ -148,7 +143,7 @@ namespace Lumera.ZRay
                 case KeyCode.BackQuote:
                     return true;
                 default:
-                    return false;
+                    return character is '`' or '~' or '₩' or '\t' or '\n' or '\r';
             }
 
             Render();

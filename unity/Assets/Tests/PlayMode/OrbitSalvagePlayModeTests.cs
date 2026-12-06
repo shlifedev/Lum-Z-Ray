@@ -148,6 +148,28 @@ namespace Lumera.ZRay.Samples.OrbitSalvage.Tests
         }
 
         [UnityTest]
+        public IEnumerator ConsoleSubmitsEnterWithNewlineCharacter()
+        {
+            ZRayCanvas canvas = _host.GetComponentInChildren<ZRayCanvas>();
+            canvas.Show(EDebuggerOverlay.Console);
+            yield return WaitFrames(FOCUS_FRAMES);
+            KeyFilteredInputField input = canvas.Console.GetComponentInChildren<KeyFilteredInputField>();
+            input.text = "salvage.restar";
+            input.caretPosition = input.text.Length;
+            yield return null;
+            Press(input, KeyCode.DownArrow);
+            Press(input, KeyCode.Return, '\r');
+            Assert.That(Press(input, KeyCode.None, '\r'), Is.True);
+            Assert.That(input.text, Is.EqualTo("salvage.restart"), "Enter는 선택한 후보를 채우고 뒤따르는 줄바꿈은 실행하지 않는다.");
+
+            float initialSeconds = _game.RemainingSeconds;
+            input.text = "salvage.time.add 7";
+            Press(input, KeyCode.KeypadEnter, '\n');
+            Assert.That(_game.RemainingSeconds, Is.EqualTo(initialSeconds + 7.0f).Within(0.001f));
+            Assert.That(input.text, Is.Empty);
+        }
+
+        [UnityTest]
         public IEnumerator FlightRespectsTheMenuAndRoundsCanBeWonLostAndRestarted()
         {
             Execute("salvage.speed 12");

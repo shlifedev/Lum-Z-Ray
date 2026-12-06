@@ -141,12 +141,6 @@ namespace Lumera.ZRay.Editor
                 return;
             }
 
-            if (evt.character == '\t' || evt.character == '\n' || evt.character == '\r')
-            {
-                evt.StopImmediatePropagation();
-                return;
-            }
-
             if (evt.character == ' ' && Handle(EConsoleKey.AcceptSelected))
             {
                 evt.StopImmediatePropagation();
@@ -176,7 +170,8 @@ namespace Lumera.ZRay.Editor
                     bHandled = Handle(EConsoleKey.Dismiss);
                     break;
                 default:
-                    return;
+                    bHandled = evt.character is '\t' or '\n' or '\r';
+                    break;
             }
 
             if (bHandled)

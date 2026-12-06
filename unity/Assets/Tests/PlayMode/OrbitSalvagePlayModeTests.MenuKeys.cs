@@ -611,10 +611,10 @@ namespace Lumera.ZRay.Samples.OrbitSalvage.Tests
             }
         }
 
-        private static bool Press(KeyFilteredInputField field, KeyCode key)
+        private static bool Press(KeyFilteredInputField field, KeyCode key, char character = '\0')
         {
             Assert.That(field.isFocused, Is.True, $"키를 받을 칸({field.name})이 포커스를 갖고 있어야 한다.");
-            return field.KeyFilterOrNull(new Event { type = EventType.KeyDown, keyCode = key });
+            return field.KeyFilterOrNull(new Event { type = EventType.KeyDown, keyCode = key, character = character });
         }
 
         private static IEnumerator ClickQuickly(Mouse mouse, Vector2 point)
