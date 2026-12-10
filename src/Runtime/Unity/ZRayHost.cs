@@ -60,9 +60,25 @@ namespace Lumera.ZRay
         public string ConsoleKeyLabel => _toggleConsole.GetBindingDisplayString();
         public string MenuKeyLabel => _toggleMenu.GetBindingDisplayString();
 
+        /// <summary>
+        /// false면 메뉴 키를 읽지 않는다. 호스트가 자기 키 체계(단축칸 등)에서 <see cref="ToggleMenu"/>를 부를 때 끈다.
+        /// </summary>
+        public bool IsMenuKeyEnabled { get; set; } = true;
+
         public bool IsBlockingGameInput => _canvas != null && _canvas.IsOpen;
         public event Action<bool> BlockingChanged;
         public event Action<ExecutionResult> Executed;
+
+        /// <summary>
+        /// 치트 메뉴를 열거나 닫는다. 콘솔이 떠 있으면 메뉴로 바꾼다.
+        /// </summary>
+        public void ToggleMenu()
+        {
+            if (_canvas != null)
+            {
+                _canvas.Toggle(EDebuggerOverlay.Menu);
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -209,7 +225,7 @@ namespace Lumera.ZRay
             {
                 _canvas.Toggle(EDebuggerOverlay.Console);
             }
-            else if (_toggleMenu.WasPressedThisFrame())
+            else if (IsMenuKeyEnabled && _toggleMenu.WasPressedThisFrame())
             {
                 _canvas.Toggle(EDebuggerOverlay.Menu);
             }

@@ -74,7 +74,7 @@ private void BindToggles(VisualElement root, ZRayHost host)
 
 메서드 치트도 같은 방식으로 호출한다. `cheat.Parameters`의 선언 순서대로 입력값을 문자열로 넘기면 호스트가 타입과 범위를 검증한다. 인자가 없으면 `System.Array.Empty<string>()`을 넘기고, 뒤쪽 선택 인자를 생략하면 선언된 기본값이 쓰인다.
 
-패널을 연 채로 치트가 등록되거나 해제될 수 있다면 `host.Registry.Version`이 바뀔 때 목록을 갱신한다. 커스텀 패널의 열기·닫기와 게임 입력 차단은 뷰가 관리한다. `host.IsBlockingGameInput`은 기본 콘솔과 메뉴의 상태를 나타낸다.
+패널을 연 채로 치트가 등록되거나 해제될 수 있다면 `host.Registry.Version`이 바뀔 때 목록을 갱신한다. 커스텀 패널의 열기·닫기와 게임 입력 차단은 뷰가 관리한다. `host.IsBlockingGameInput`은 기본 콘솔과 메뉴의 상태를 나타낸다. 메뉴를 게임 자체의 키(단축칸 등)로 열려면 `host.IsMenuKeyEnabled = false`로 ZRay의 메뉴 키를 끄고 `host.ToggleMenu()`를 부른다.
 
 ## 메뉴 상태 기억
 
