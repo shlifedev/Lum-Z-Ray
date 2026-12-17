@@ -268,7 +268,7 @@ namespace Lumera.ZRay
         {
             if (_font == null || _bitmapShader == null)
             {
-                Debug.LogWarning("[ZRay] 캔버스 프리팹에 글꼴이나 셰이더가 없어 TMP 기본 글꼴을 씁니다. Tools/Lumera/ZRay/Build Prefabs를 다시 실행하세요.", this);
+                Debug.LogWarning("[ZRay] 캔버스 프리팹에 글꼴이나 셰이더가 없어 TMP 기본 글꼴을 씁니다. Tools/Lumera/Z-Ray/Build Prefabs를 다시 실행하세요.", this);
                 return null;
             }
 

@@ -17,7 +17,7 @@ namespace Lumera.ZRay
         private const float SCALE_STEP = 0.25f;
         private const float ZOOM_INTERVAL = 0.1f;
 
-        private const string WELCOME = "Lumera ZRay — help 명령 목록 · props 프로퍼티 목록";
+        private const string WELCOME = "Lumera Z-Ray — help 명령 목록 · props 프로퍼티 목록";
 
         [SerializeField, Tooltip("기본 콘솔과 치트 메뉴를 사용할 때 연결한다. 커스텀 GUI만 사용할 때는 비워 둔다.")] private ZRayCanvas _canvasPrefab = null;
         [SerializeField, Range(0.0f, MAX_SCALE), Tooltip("화면 배율의 기본값. 0이면 화면 높이 540마다 1배씩 정수로 키운다(픽셀 글꼴이 가장 또렷하다). 플레이 중에 바꾼 배율(zray.scale, Ctrl/⌘+휠)은 PlayerPrefs에 남아 이 값보다 앞선다.")] private float _uiScale = 0.0f;
@@ -46,7 +46,7 @@ namespace Lumera.ZRay
         public MenuPageRegistry Pages { get; private set; }
         public ConsoleTranscript Transcript { get; private set; }
 
-        [CheatProperty("zray.scale", Category = "ZRay", Name = "UI 배율", Description = "ZRay 화면 배율(0.25 단위). 0이면 화면 높이에 맞춰 자동 정수 배율. Ctrl/⌘+휠로도 바꾼다.", Order = 0, Min = 0, Max = MAX_SCALE, Step = SCALE_STEP)]
+        [CheatProperty("zray.scale", Category = "Z-Ray", Name = "UI 배율", Description = "Z-Ray 화면 배율(0.25 단위). 0이면 화면 높이에 맞춰 자동 정수 배율. Ctrl/⌘+휠로도 바꾼다.", Order = 0, Min = 0, Max = MAX_SCALE, Step = SCALE_STEP)]
         public float UiScale
         {
             get => _uiScale;

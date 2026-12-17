@@ -33,7 +33,7 @@ namespace Lumera.ZRay
             }
             else
             {
-                Debug.LogWarning("[ZRay] 캔버스 프리팹에 화면 테마가 없어 화면의 기본 컨트롤 모양이 빠집니다. Tools/Lumera/ZRay/Build Prefabs를 다시 실행하세요.", canvas);
+                Debug.LogWarning("[ZRay] 캔버스 프리팹에 화면 테마가 없어 화면의 기본 컨트롤 모양이 빠집니다. Tools/Lumera/Z-Ray/Build Prefabs를 다시 실행하세요.", canvas);
             }
 
             _gameObject = new GameObject("ZRayPages");

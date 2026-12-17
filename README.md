@@ -1,4 +1,4 @@
-# Lumera ZRay
+# Lumera Z-Ray
 
 A powerful tool for game debugging.
 

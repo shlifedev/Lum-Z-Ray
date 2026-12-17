@@ -1,4 +1,4 @@
-# Lumera.ZRay 에이전트 지침
+# Lumera Z-Ray 에이전트 지침
 
 이 지침은 저장소 전체에서 Codex와 Claude에 공통으로 적용된다.
 

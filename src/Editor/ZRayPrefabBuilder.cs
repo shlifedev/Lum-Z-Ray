@@ -36,7 +36,7 @@ namespace Lumera.ZRay.Editor
         private static readonly Vector2 BOTTOM_LEFT = Vector2.zero;
         private static readonly Vector2 BOTTOM_RIGHT = new Vector2(1.0f, 0.0f);
 
-        [MenuItem("Tools/Lumera/ZRay/Build Prefabs")]
+        [MenuItem("Tools/Lumera/Z-Ray/Build Prefabs")]
         public static void BuildFromMenu()
         {
             Build();

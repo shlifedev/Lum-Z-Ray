@@ -1,10 +1,10 @@
-# Lumera ZRay
+# Lumera Z-Ray
 
 An in-game developer console and cheat menu for Unity.
 
 ## Unity 7 플레이어 빌드
 
-에디터에서는 설치하면 바로 쓸 수 있다. Unity 7에서 **Development Build**는 플레이어의 종류를 정하며, C# 컴파일 심볼은 별도로 설정한다. ZRay를 넣을 개발용 프로필을 **File > Build Profiles**에서 선택한 뒤 **Scripting Defines**에 `LUMERA_ZRAY`를 추가한다. ZRay가 필요한 프로필에만 이 심볼을 추가한다.
+에디터에서는 설치하면 바로 쓸 수 있다. Unity 7에서 **Development Build**는 플레이어의 종류를 정하며, C# 컴파일 심볼은 별도로 설정한다. Z-Ray를 넣을 개발용 프로필을 **File > Build Profiles**에서 선택한 뒤 **Scripting Defines**에 `LUMERA_ZRAY`를 추가한다. Z-Ray가 필요한 프로필에만 이 심볼을 추가한다.
 
 스크립트로 빌드할 때는 `BuildPipeline.BuildPlayer`를 호출하기 전에 개발 빌드에 심볼을 추가한다. 기존 빌드 스크립트에서 설정한 다른 심볼도 함께 넘긴다.
 
@@ -31,7 +31,7 @@ private static BuildReport BuildPlayer(BuildPlayerOptions options)
 }
 ```
 
-게임 코드의 ZRay 선언과 호출도 `#if UNITY_EDITOR || LUMERA_ZRAY`로 감싼다. 치트 전용 asmdef로 분리한 경우에는 같은 식을 **Define Constraints**에 넣을 수 있다.
+게임 코드의 Z-Ray 선언과 호출도 `#if UNITY_EDITOR || LUMERA_ZRAY`로 감싼다. 치트 전용 asmdef로 분리한 경우에는 같은 식을 **Define Constraints**에 넣을 수 있다.
 
 ## 커스텀 GUI에서 치트 사용하기
 
@@ -74,11 +74,11 @@ private void BindToggles(VisualElement root, ZRayHost host)
 
 메서드 치트도 같은 방식으로 호출한다. `cheat.Parameters`의 선언 순서대로 입력값을 문자열로 넘기면 호스트가 타입과 범위를 검증한다. 인자가 없으면 `System.Array.Empty<string>()`을 넘기고, 뒤쪽 선택 인자를 생략하면 선언된 기본값이 쓰인다.
 
-패널을 연 채로 치트가 등록되거나 해제될 수 있다면 `host.Registry.Version`이 바뀔 때 목록을 갱신한다. 커스텀 패널의 열기·닫기와 게임 입력 차단은 뷰가 관리한다. `host.IsBlockingGameInput`은 기본 콘솔과 메뉴의 상태를 나타낸다. 메뉴를 게임 자체의 키(단축칸 등)로 열려면 `host.IsMenuKeyEnabled = false`로 ZRay의 메뉴 키를 끄고 `host.ToggleMenu()`를 부른다.
+패널을 연 채로 치트가 등록되거나 해제될 수 있다면 `host.Registry.Version`이 바뀔 때 목록을 갱신한다. 커스텀 패널의 열기·닫기와 게임 입력 차단은 뷰가 관리한다. `host.IsBlockingGameInput`은 기본 콘솔과 메뉴의 상태를 나타낸다. 메뉴를 게임 자체의 키(단축칸 등)로 열려면 `host.IsMenuKeyEnabled = false`로 Z-Ray의 메뉴 키를 끄고 `host.ToggleMenu()`를 부른다.
 
 ## 메뉴 상태 기억
 
-치트 메뉴는 접은 묶음과 왼쪽에서 고른 분류를 PlayerPrefs에 저장한다. 메뉴를 닫았다 열거나 게임을 다시 시작해도 접은 묶음은 접힌 채로, 고른 분류는 그대로 보인다. 게임 안의 메뉴와 에디터의 ZRay 창은 이 상태를 함께 쓴다. 고른 분류의 치트가 아직 등록되지 않았으면 전체를 보이다가, 등록되면 그 분류로 돌아간다.
+치트 메뉴는 접은 묶음과 왼쪽에서 고른 분류를 PlayerPrefs에 저장한다. 메뉴를 닫았다 열거나 게임을 다시 시작해도 접은 묶음은 접힌 채로, 고른 분류는 그대로 보인다. 게임 안의 메뉴와 에디터의 Z-Ray 창은 이 상태를 함께 쓴다. 고른 분류의 치트가 아직 등록되지 않았으면 전체를 보이다가, 등록되면 그 분류로 돌아간다.
 
 ## 키보드로 메뉴 조작
 
@@ -103,7 +103,7 @@ private void BindToggles(VisualElement root, ZRayHost host)
 
 인자가 선택지나 토글뿐이라 적을 칸이 없는 치트는 Enter를 누르면 실행 버튼에 선다. 마우스로 줄이나 묶음 제목을 누르거나 줄 안에서 값을 바꾸면 커서가 그곳으로 따라오므로 마우스와 키보드를 섞어 써도 된다. 키로 고른 분류는 잠깐 뒤나 메뉴가 닫힐 때 저장한다.
 
-에디터의 ZRay 창은 이 키 조작을 지원하지 않는다.
+에디터의 Z-Ray 창은 이 키 조작을 지원하지 않는다.
 
 ## 메뉴 화면
 
@@ -151,7 +151,7 @@ public sealed class ClockPageInstaller : MonoBehaviour
 #endif
 ```
 
-**에디터 화면**은 ZRay 에디터 창(Shift+F1)에만 뜬다. 게임 안 메뉴에는 보이지 않고, 사이드바에서 제목 왼쪽에 `E` 표시가 붙는다. `ZRayEditorPage`를 상속해 Editor 폴더나 `Lumera.ZRay.Editor`를 참조하는 Editor asmdef에 두면 등록 없이 자동으로 뜬다. public 매개변수 없는 생성자가 있어야 한다. 생성자가 예외를 던지거나 생성자가 없으면 경고를 남기고 그 화면만 건너뛴다.
+**에디터 화면**은 Z-Ray 에디터 창(Shift+F1)에만 뜬다. 게임 안 메뉴에는 보이지 않고, 사이드바에서 제목 왼쪽에 `E` 표시가 붙는다. `ZRayEditorPage`를 상속해 Editor 폴더나 `Lumera.ZRay.Editor`를 참조하는 Editor asmdef에 두면 등록 없이 자동으로 뜬다. public 매개변수 없는 생성자가 있어야 한다. 생성자가 예외를 던지거나 생성자가 없으면 경고를 남기고 그 화면만 건너뛴다.
 
 ```csharp
 using Lumera.ZRay;
@@ -191,7 +191,7 @@ public sealed class SceneInfoPage : ZRayEditorPage
 public Color GridColor { get; set; } = new Color32(255, 255, 255, 115);
 ```
 
-치트 메뉴에서는 입력칸 옆에 색 상자가 생긴다. 상자를 누르면 색 선택기가 열리고, 색상·채도·명도와 투명도를 끌어서 고른다. 프로퍼티는 마우스를 뗄 때 한 번 적용하고, 메서드 인자는 "실행"을 누를 때 넘긴다. 선택기는 바깥을 누르거나 Esc, ×로 닫는다. 에디터의 ZRay 창에서는 Unity 색 필드로 고른다.
+치트 메뉴에서는 입력칸 옆에 색 상자가 생긴다. 상자를 누르면 색 선택기가 열리고, 색상·채도·명도와 투명도를 끌어서 고른다. 프로퍼티는 마우스를 뗄 때 한 번 적용하고, 메서드 인자는 "실행"을 누를 때 넘긴다. 선택기는 바깥을 누르거나 Esc, ×로 닫는다. 에디터의 Z-Ray 창에서는 Unity 색 필드로 고른다.
 
 ## License
 

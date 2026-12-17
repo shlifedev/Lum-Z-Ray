@@ -27,13 +27,13 @@ namespace Lumera.ZRay.Editor
         private Label _status;
         private IVisualElementScheduledItem _tick;
 
-        [MenuItem("Tools/Lumera/ZRay/Window")]
+        [MenuItem("Tools/Lumera/Z-Ray/Window")]
         public static void Open()
         {
             GetWindow<ZRayWindow>().Show();
         }
 
-        [Shortcut("Lumera/ZRay Window", KeyCode.F1, ShortcutModifiers.Shift)]
+        [Shortcut("Lumera/Z-Ray Window", KeyCode.F1, ShortcutModifiers.Shift)]
         private static void OpenFromShortcut()
         {
             Open();
@@ -41,7 +41,7 @@ namespace Lumera.ZRay.Editor
 
         private void OnEnable()
         {
-            titleContent = new GUIContent("ZRay");
+            titleContent = new GUIContent("Z-Ray");
             minSize = new Vector2(440.0f, 260.0f);
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }
